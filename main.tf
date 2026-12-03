@@ -187,6 +187,10 @@ resource "google_compute_region_instance_group_manager" "default" {
       max_unavailable_percent = update_policy.value["max_unavailable_percent"]
       max_unavailable_fixed   = update_policy.value["max_unavailable_fixed"]
       min_ready_sec           = update_policy.value["min_ready_sec"]
+
+      replacement_method             = try(update_policy.value["replacement_method"], null)
+      instance_redistribution_type   = try(update_policy.value["instance_redistribution_type"], null)
+      most_disruptive_allowed_action = try(update_policy.value["most_disruptive_allowed_action"], null)
     }
   }
 
